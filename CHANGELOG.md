@@ -6,6 +6,30 @@ All notable changes to `tilttek/loot-tables` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.5.0-alpha - 2026-12-18
+
+### Added
+
+- The proof of a draw shows on the proof page shared with `tilttek/dice` and `tilttek/secret-rolls`, from
+  `tilttek/dice-bundle`: `Proof::ofLootDraw()` reads `RevealedDraw::proof()` as it is; see [Drawing](doc/drawing.md).
+- `Provenance`: the source and the licence of a table — an SPDX identifier or the licence in words, the work and its
+  authors, an `http` or `https` URL and a version —, given to `LootTable` and `LootTable::ofTexts()` and read by
+  `CatalogReader` under `provenance`. It is not part of the fingerprint of a box.
+- `LootBox::licences()`, the licences of its tables each once, and `LootBox::unattributed()`, its tables without a
+  provenance.
+- `Odds\TableOdds` and `Odds\ObjectOdds`: the objects of a table — its entries of the same name — with the faces that
+  give each; `repeatChance()`, the chance that the same object comes back over 1 to 1000 rolls, the birthday problem.
+- `Odds\BoxOdds` and `Odds\TableRepeat`: what a purchase of 1 to 100 boxes rolls of each table and its chance of a
+  repeat, shown before the purchase; `anyRepeat()` for the whole purchase.
+- `Tier\BonusRolls` and `Tier\TierClimb`: bonus rolls that raise the tier of a table read as a ladder, the first tier
+  and the bonuses kept apart, successes past the last tier counted as lost; `odds()`, the chance of each tier reached,
+  before anything is rolled.
+
+### Security
+
+- The URL of the source of a table is an `http` or `https` address only, so that a `javascript:` or `data:` URL from a
+  catalogue never reaches a link of a page that shows the provenance.
+
 ## 0.4.0-alpha - 2026-12-08
 
 ### Added
@@ -56,8 +80,8 @@ Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) princi
   refuses.
 - `PendingDraw`: a secret seed drawn from a secure source, its commitment published first, and a nonce; restored from
   its stored seed.
-- `LootDrawer`: the reveal of a box from a pending draw and the buyer's client seed of 1 to 256 bytes of UTF-8 text, given after the
-  commitment, through the verifiable rolls of `tilttek/dice`, and the verification of a published proof;
+- `LootDrawer`: the reveal of a box from a pending draw and the buyer's client seed of 1 to 256 bytes of UTF-8 text,
+  given after the commitment, through the verifiable rolls of `tilttek/dice`, and the verification of a published proof;
   `RevealedDraw` and its proof.
 - `LootResult`, `Pick` and `DrawSource`: one face and one entry per table, verifiable or entered from physical dice.
 - `ShopCode`: one character per die, the digits then the hexadecimal continued to `K` for a d20, written and read back

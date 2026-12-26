@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=c3b702c7405ff933bc42b619fc38510f2c4fc052acc64957fa5a1c34782317e1 -->
+<!-- phil-dev source-sha256=478083a846e956f735416b96bcebefd96bdb597440cdfac0595426562652853b -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,19 @@
 Tous les changements notables de `tilttek/loot-tables` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.1-alpha - 2026-12-26
+
+### Modifié
+
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
+
+### Sécurité
+
+- Exige `tilttek/dice` 0.4.0-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus acceptées.
+- `LootDrawer::verify()` copiait l'engagement et le résultat d'une preuve avant de les mesurer : une preuve d'un million
+  de résultats prenait des dizaines de mégaoctets. La longueur de l'engagement, et un dé dans le résultat pour chaque
+  table de la boîte, sont vérifiés d'abord.
 
 ## 0.5.0-alpha - 2026-12-18
 
